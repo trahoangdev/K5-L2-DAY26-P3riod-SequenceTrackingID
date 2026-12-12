@@ -35,7 +35,7 @@ Các bất đồng cần người gán đối chiếu:
 4. Truck của Chung có uncertain=có, còn Truck của Long đang uncertain=không theo giá trị trong nguồn. Cần đồng bộ quyết định đã chốt của nhóm cho xe buýt lớn; không suy ra lớp từ kích thước đơn thuần.
 5. Xe lớn (27.37, 3.73): Chung gán Car, 4.99 × 2.20 × 2.10 m; Long cũng gán Car, khoảng 5.03 × 2.21 × 2.20 m. Camera frame 15 và các frame 16–21 cho thấy xe van/minibus màu xanh, thân cao và cửa sổ dọc hông. Theo guideline minibus nhỏ thuộc Van: đề xuất đổi thành Van nhất quán hai khúc; Quốc Anh cần ghi quyết định nhóm trước khi chốt. Đây là kết luận đề xuất từ quan sát, không suy từ kích thước đơn thuần.
 
-Sau khi bổ sung hai vật bị bỏ sót khác nhau, danh sách ứng viên ở frame 15 là 8 vật: 3 xe nhỏ (trong đó xe xanh đề xuất Van), 4 Pedestrian và 1 Truck. Việc hai bản đều có tổng 7 trước đó không có nghĩa là đã đủ vật.
+Hợp các vật đã có trong hai bản cho 8 ứng viên ở frame 15. Lần rà tiếp camera và PCD vỉa hè trái phát hiện thêm hai người bị cả hai bản bỏ sót; danh sách cần đối chiếu vì vậy là 10 vật dự kiến: 3 xe nhỏ (trong đó xe xanh đề xuất Van), 6 Pedestrian và 1 Truck. Đây là cập nhật so với kết luận 8 vật trước đó; không coi hợp hai bộ nhãn là kiểm tra đầy đủ vật.
 
 ## Khúc Chung 15–24
 
@@ -108,3 +108,47 @@ Khối tại (22.055, -9.185), đang occlusion=1, chứa 3 điểm trong cuboid.
 Đã kiểm 111 cuboid-frame thuộc Long 9–15 và Chung 15–24. 102 khối không có roll/pitch được đếm theo khối quay yaw; 9 khối Truck của Chung ở 16–24 có roll/pitch nhỏ được kiểm bằng vùng yaw thu vào 0.1 m mỗi mặt, lớn hơn biên dịch chuyển do roll/pitch (<0.08 m), để lấy cận dưới bảo thủ. Cả 9 cận dưới đều lớn hơn 10 điểm. Chỉ khối Pedestrian nêu trên có dưới 10 điểm trong khối đã vẽ. Điểm nằm trong cuboid có thể lẫn mặt đường hoặc nền, nên con số lớn không tự chứng minh nhãn đúng hoặc mọi điểm đều thuộc vật.
 
 Hình chẩn đoán và CSV số điểm chỉ giữ local ngoài repo trong `Day26_Long_local_backups/qc_media/`; không đưa ảnh camera hoặc point cloud đã tách lên Git. Bản gốc trong goc/ được giữ nguyên để chấm phần gán độc lập.
+
+## Rà tiếp frame gối 9 và hai người bên trái
+
+Tại frame 9, Quốc Anh có 12 vật, Long có 8. Ghép gần nhất theo công cụ của đề cho thấy 5 Pedestrian có trong bản Anh nhưng thiếu trong bản Long:
+
+| Tọa độ trong bản Anh | Nhận diện qua camera | Số điểm trong khối hiện có |
+| --- | --- | ---: |
+| (23.11, 8.61) | Người đứng ở vỉa hè trái | 92 |
+| (23.10, 7.98) | Người đứng ở vỉa hè trái | 71 |
+| (33.17, -5.25) | Một trong ba người đi bộ phía trước bên phải | 33 |
+| (33.36, -4.65) | Một trong ba người đi bộ phía trước bên phải | 45 |
+| (33.02, -3.80) | Một trong ba người đi bộ phía trước bên phải | 54 |
+
+Không chép các khối này thành bản gán độc lập của Long. Long dùng danh sách để đối chiếu vật, gán tay các frame còn thiếu rồi nối đúng danh tính.
+
+Hai người đứng bên trái vẫn nhìn thấy ở camera frame 15. PCD frame 15 có hai cụm quanh x=24–25 m, y≈8.0–9.0 m; hai vùng kiểm z=-0.8–1.1 m và y=8.0–8.6 / 8.6–9.0 m chứa 85 / 108 điểm. Cả hai bản Long và Chung chưa có khối ở vị trí này. Cần bổ sung vào hai phía frame gối nếu chủ khúc xác nhận đúng vật và phạm vi.
+
+Ở frame 9 còn 4 cặp vượt ngưỡng kích thước của công cụ:
+
+| Cặp ứng viên | Lệch dài / rộng / cao |
+| --- | --- |
+| Pedestrian gần (14.71, -6.07) | 6.7% / 3.0% / 18.8% |
+| Cyclist gần (20.35, 4.07) | 37.6% / 7.0% / 15.6% |
+| Car gần (23.62, 6.16) | 14.0% / 2.0% / 15.8% |
+| Xe xanh bản Anh gán Car gần (32.54, 3.53) | 42.0% / 6.0% / 44.2% |
+
+Các tọa độ trong bảng lấy từ bản Anh. Cần hai chủ khúc so ba hình chiếu; không mặc định bản Anh hay Long luôn đúng chỉ từ sai khác số học.
+
+## Bản ghép thử để QC
+
+- Nguồn ghép: đủ 4 tệp P1, gồm bản STT 1 vừa được push tại `35ccac6`, STT 2, bản độc lập STT 3 tại `e1b376b` và STT 4.
+- Chạy đúng `tools/ghep.py` với 4 tệp theo thứ tự STT: tạo 253 Shape trên 25 frame và 33 dòng bất đồng: frame 4 có 19, frame 9 có 10, frame 15 có 4.
+- 33 dòng là lỗi do công cụ bắt được, không phải tổng mọi lỗi chất lượng. Ví dụ hai người cùng bị bỏ sót không xuất hiện trong CSV bất đồng.
+- File ghép và CSV chỉ giữ local ngoài repo: `Day26_Long_local_backups/nhom_p1_qc.zip`, `nhom_p1_qc.json`, `khac_biet_p1_qc.csv`.
+- Đã nhập bản ghép thành task riêng [P1-QC-Nhom-DRAFT — task 15](http://localhost:8080/tasks/15), [job 15](http://localhost:8080/tasks/15/jobs/15). API xác nhận 253 Shape, 0 Track. Task độc lập 14 không bị thay đổi.
+- Chưa chép bản nháp vào `nop_bai/p1/nhom.json`, chưa tạo commit mốc `Phase 1`, chưa đánh dấu đã xử lý bất đồng. Tự kiểm P1 hiện còn 1 lỗi thiếu `nhom.json`; chỉ chốt tệp này sau khi chủ khúc sửa và nhóm xử lý xong QC.
+
+### Thứ tự sửa khúc Long
+
+1. Ở task độc lập 14, gán bổ sung hai người bên trái và ba người đi bộ bên phải trong các frame còn thiếu của 9–15; đối chiếu frame gối 9 với Anh.
+2. Ở frame 15, bổ sung Car phía sau van gần (32.0, 6.8); giữ người sát mép phải và sửa Q/truncated theo quan sát.
+3. Đồng bộ thuộc tính xe buýt lớn theo quyết định nhóm hiện có: Truck, uncertain=có. Đề xuất lớp Van cho xe xanh để Quốc Anh chốt.
+4. So kích thước ở hai frame gối; sửa trên CVAT, lưu và xuất lại bản làm việc `nop_bai/p1/3.json`. Giữ nguyên `nop_bai/p1/goc/3.json`.
+5. Trưởng nhóm ghép lại, kiểm cả CSV và camera/PCD; chỉ chốt Phase 1 khi các vấn đề đã được xử lý. Gid tiếp tục để trống trong Phase 1; chưa tự cấp số thay thứ tự bàn giao của nhóm.

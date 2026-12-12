@@ -19,5 +19,8 @@
 | P1 | STT 3 ↔ STT 4 (đề xuất từ camera, chờ nhóm chốt) | 15 và khúc tiếp theo | Xe xanh tại (27.37, 3.73) | Ảnh thấy van/minibus thân cao, cửa sổ dọc hông; đề xuất Van theo guideline, thay Car ở hai bản. Quốc Anh ghi quyết định nhóm khi chốt | Chưa |
 | P1 | STT 3 → STT 4 (camera) | 20–22 | Xe van màu xanh sát mép trái | Bị cắt mép ảnh nhưng truncated vẫn không; cần chủ khúc cập nhật có ở frame bị cắt | Chưa |
 | P1 | STT 3 → STT 4 (camera) | 16–19 | Sedan đen đỗ trước van | Cần rà truncated: xe bị cắt mép trái ở phần này nhưng bản Chung đang không. Phân biệt với occlusion khi van che xe | Chưa |
+| P1 | STT 2 ↔ STT 3 (đối chiếu kỹ thuật/camera/PCD) | 9 | 5 Pedestrian ở vỉa hè trái và phía trước bên phải | Bản Anh có hai người gần (23.1, 8.6)/(23.1, 8.0) và ba người gần x=33, y=-3.8 đến -5.3; Long thiếu. Khối Anh có 92/71/33/45/54 điểm; Long cần tự gán bổ sung | Chưa |
+| P1 | STT 3 ↔ STT 4 (camera/PCD, rà bổ sung) | 15 | Hai người đứng vỉa hè trái, quanh x=24–25, y=8–9 | Cả hai bản đều bỏ sót; camera nhìn thấy hai người, vùng cloud tương ứng có 85/108 điểm. Danh sách kiểm frame 15 cập nhật từ hợp 8 vật lên 10 vật dự kiến | Chưa |
+| P1 | STT 2 ↔ STT 3 (đối chiếu kích thước) | 9 | Pedestrian, Cyclist và hai xe gần các vị trí đã ghi trong tài liệu | Có 4 cặp vượt 15%: chiều cao người 18.8%, dài/cao Cyclist 37.6%/15.6%, cao Car 15.8%, dài/cao xe xanh 42.0%/44.2%. Hai chủ khúc đối chiếu và sửa | Chưa |
 
 Chi tiết nguồn và giới hạn kiểm tra: [Đối chiếu frame 15 và khúc 15–24](docs/DOI_CHIEU_FRAME15.md). Long đã cho phép trợ lý kiểm trực quan camera/point cloud; các dòng ghi rõ phương pháp, mọi vấn đề vẫn ở trạng thái chưa sửa vào nhãn.
