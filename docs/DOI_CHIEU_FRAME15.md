@@ -180,3 +180,14 @@ Tổng 6 dòng tính cả hai Pedestrian bên trái thành hai dòng riêng. B�
 - Đã làm mới task QC 15 thành 280 Shape sau khi xác nhận nó vẫn đúng bản nháp cũ chưa có sửa tay, và giữ snapshot trước làm mới ở ngoài repo.
 - Tự kiểm cấu trúc P1 hiện còn 1 lỗi: thiếu nhom.json. Chưa chốt bản nháp thành tệp nộp trong khi còn 5 bất đồng. P2 chưa có tệp nào, SO_ID.csv chưa có dòng dữ liệu. Báo cáo của Trà đã hết placeholder; báo cáo Anh/Long/Chung và báo cáo nhóm còn phần chưa hoàn thiện.
 - Bảng chuẩn bị nhận/giao ID của Long: [BAN_GIAO_LONG.md](BAN_GIAO_LONG.md). Các ô chờ gid là việc chưa thực hiện, không phải số ID thật.
+
+
+## Chốt kích thước theo xác nhận của Long
+
+- Đã pull bản Chung tại `b834d1f`: Truck đã dài 12 m và hai Pedestrian bên trái đã được bổ sung.
+- Long xác nhận chốt Car frame 9 theo Anh và người áo sáng frame 15 theo nhóm. Đã sửa trên CVAT, đọc lại API và xuất native vào bản làm việc `nop_bai/p1/3.json`.
+- Car frame 9: 4.12×1.78×1.33 m; tâm và đáy theo bản Anh; occlusion=1, uncertain=có.
+- Người áo sáng frame 15: 0.89×0.8838×2.0144 m; tâm và đáy theo bản Chung; Q=false, truncated=có, occlusion=0.
+- Ghép thử bốn bản hiện tại: 280 Shape, 0 Track, 0 dòng bất đồng ở frame 4/9/15. Đây là kiểm tra frame gối của công cụ, không thay thế kiểm trực quan toàn chuỗi hoặc xác nhận đã nộp bài.
+- Bản gốc `nop_bai/p1/goc/3.json` giữ nguyên SHA256 `4395089b0672e5c0b38fdb1efa29b5c2dd6066f4ce5fbe6abf92366f993f57c1`.
+- Bản ghép/CSV vẫn ở thư mục local ngoài repo; chưa tạo commit mốc Phase 1 hoặc nộp form thay trưởng nhóm.

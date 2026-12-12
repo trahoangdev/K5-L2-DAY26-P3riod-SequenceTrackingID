@@ -7,13 +7,13 @@ Task cá nhân: http://localhost:8080/tasks/14/jobs/14. Task ghép QC: http://lo
 
 ## Nhận từ Quốc Anh tại frame 9
 
-13 vật trong bản Long. Cần đối chiếu cùng một vật trên ảnh/point cloud trước khi nhận hoặc giao mã.
+13 vật trong bản Long đã chốt hình học tại frame gối. Chưa cấp gid.
 
 | Lớp | Tâm XY (m) | Dài × rộng × cao (m) | Gid |
 | --- | --- | --- | --- |
 | Car | (15.81, 6.11) | 3.69 × 1.62 × 1.39 | Chờ bàn giao |
 | Car | (23.83, 6.13) | 4.04 × 1.89 × 1.77 | Chờ bàn giao |
-| Car | (32.01, 6.26) | 5.29 × 1.76 × 1.87 | Chờ bàn giao |
+| Car | (32.01, 6.26) | 4.12 × 1.78 × 1.33 | Chờ bàn giao |
 | Cyclist | (20.41, 4.25) | 1.98 × 0.68 × 1.72 | Chờ bàn giao |
 | Pedestrian | (14.72, -6.01) | 0.72 × 0.60 × 1.71 | Chờ bàn giao |
 | Pedestrian | (15.05, -5.14) | 0.72 × 0.60 × 1.84 | Chờ bàn giao |
@@ -27,13 +27,13 @@ Task cá nhân: http://localhost:8080/tasks/14/jobs/14. Task ghép QC: http://lo
 
 ## Giao cho Quốc Chung tại frame 15
 
-10 vật trong bản Long. Cần đối chiếu cùng một vật trên ảnh/point cloud trước khi nhận hoặc giao mã.
+10 vật trong bản Long đã chốt hình học tại frame gối. Chưa cấp gid.
 
 | Lớp | Tâm XY (m) | Dài × rộng × cao (m) | Gid |
 | --- | --- | --- | --- |
 | Car | (23.52, 6.23) | 4.04 × 1.89 × 1.77 | Chờ bàn giao |
 | Car | (31.99, 6.76) | 5.29 × 1.76 × 1.87 | Chờ bàn giao |
-| Pedestrian | (23.46, -8.85) | 0.72 × 0.60 × 1.83 | Chờ bàn giao |
+| Pedestrian | (23.46, -8.85) | 0.89 × 0.88 × 2.01 | Chờ bàn giao |
 | Pedestrian | (24.48, 8.31) | 0.72 × 0.60 × 1.71 | Chờ bàn giao |
 | Pedestrian | (24.52, 8.84) | 0.72 × 0.60 × 1.71 | Chờ bàn giao |
 | Pedestrian | (30.78, -3.47) | 0.60 × 0.66 × 1.84 | Chờ bàn giao |
@@ -42,10 +42,11 @@ Task cá nhân: http://localhost:8080/tasks/14/jobs/14. Task ghép QC: http://lo
 | Truck | (41.22, 0.48) | 12.00 × 2.80 × 2.60 | Chờ bàn giao |
 | Van | (27.35, 3.67) | 5.03 × 2.21 × 2.20 | Chờ bàn giao |
 
-## Các điểm cần thống nhất trước khi cấp ID
+## Chuẩn bị cấp ID
 
-- Frame 9: kích thước Car đen gần (32.0, 6.3) còn khác giữa Anh và Long. Lớp Van, kích thước Cyclist và năm Pedestrian thiếu trước đây đã được đối chiếu.
-- Frame 15: Chung còn thiếu hai người bên trái; kích thước người sát mép phải và Truck chưa thống nhất.
+- Frame 9 đã chốt kích thước Car đen theo Anh: 4.12×1.78×1.33 m.
+- Frame 15 đã chốt người áo sáng theo nhóm: 0.89×0.8838×2.0144 m; hai người bên trái và Truck 12 m đã đồng bộ với Chung.
+- Ghép kiểm tra hiện có 0 dòng bất đồng tại các frame gối; chưa có gid được cấp trong bảng này.
 - Người sát mép phải không có khối P1 ở frame 9 vì chưa đủ điểm, nhưng có từ 10. Cần xem cả đoạn trước frame 9 để nhận ra vật đã có hay mới; không tự cấp gid mới chỉ vì nó vắng ở frame gối.
-- Trà cấp số đầu tiên, Anh bàn giao cho Long, Long ghi sổ SO_ID.csv và giao cho Chung. Gid mới chỉ cấp sau khi đối chiếu sổ, không lấy số trong CVAT để điền tự động.
-- Chưa tạo tệp P2 hoặc điền số giả vào SO_ID.csv. Sau khi nhóm chốt P1, dựng P2 từ bản ghép đã chốt và cập nhật sổ đúng 6 cột.
+- Trà cấp số đầu tiên, Anh bàn giao cho Long, Long ghi SO_ID.csv và giao cho Chung. Không lấy số trong CVAT hoặc số dòng của bảng làm gid.
+- Sau khi trưởng nhóm chốt bản ghép P1 và mốc nộp, dựng P2 từ bản ghép đó; giữ đúng 6 cột trong SO_ID.csv.
