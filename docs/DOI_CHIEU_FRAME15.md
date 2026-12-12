@@ -170,3 +170,13 @@ Các tọa độ trong bảng lấy từ bản Anh. Cần hai chủ khúc so ba 
 | 15 | Truck khác kích thước | Long đã dài 12 m theo chốt nhóm; Chung hiện dài 8.82 m |
 
 Tổng 6 dòng tính cả hai Pedestrian bên trái thành hai dòng riêng. Bản ghép mới vẫn là nháp, chưa chốt `nop_bai/p1/nhom.json`. Phase 2 chưa có tệp nộp, SO_ID.csv mới có tiêu đề và báo cáo nhóm/cá nhân còn phần cần thành viên hoàn thiện.
+
+
+### Rà tiếp sau lần push cập nhật Long
+
+- Đã kiểm camera/PCD rộng quanh (22.1, -9.2): frame 9 không có cụm người đủ điểm, chỉ 3 điểm rời; frame 10–15 có cụm rõ. Bản P1 của Long đã không cho hiện khối tại 9, hiện lại ở 10; không xóa danh tính Track. Khi làm P2 phải rà lại occluded/ngoài vùng và gid theo chuỗi, không tự hiểu người này là vật mới ở frame 10.
+- Người sát mép phải frame 15 đã căn lại theo cụm điểm, kích thước Long 0.72×0.60×1.83 m; Q=false, truncated=có, occlusion=0. Bản Chung đang 1.20×0.88×2.01 m nên vẫn cần chốt kích thước.
+- Ghép thử hiện có 280 Shape và 5 dòng bất đồng: 1 ở frame 9 (Car), 4 ở frame 15 (hai người bên trái chỉ Long có, người sát mép phải khác kích thước, Truck khác kích thước). Frame 4 không còn bất đồng theo công cụ.
+- Đã làm mới task QC 15 thành 280 Shape sau khi xác nhận nó vẫn đúng bản nháp cũ chưa có sửa tay, và giữ snapshot trước làm mới ở ngoài repo.
+- Tự kiểm cấu trúc P1 hiện còn 1 lỗi: thiếu nhom.json. Chưa chốt bản nháp thành tệp nộp trong khi còn 5 bất đồng. P2 chưa có tệp nào, SO_ID.csv chưa có dòng dữ liệu. Báo cáo của Trà đã hết placeholder; báo cáo Anh/Long/Chung và báo cáo nhóm còn phần chưa hoàn thiện.
+- Bảng chuẩn bị nhận/giao ID của Long: [BAN_GIAO_LONG.md](BAN_GIAO_LONG.md). Các ô chờ gid là việc chưa thực hiện, không phải số ID thật.
