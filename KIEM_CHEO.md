@@ -2,12 +2,12 @@
 
 | Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
 |---|---|---|---|---|---|
-| P1 | STT 2 ↔ STT 1 (frame gối) | 4 | Xe tại x≈37.7, y≈3.5 | Khác lớp: STT 1 gán Van (dài 4.76, cao 1.98), STT 2 gán Car (dài 3.54, cao 1.53). Xem lại ảnh camera để chốt một lớp | Chưa |
-| P1 | STT 1 → STT 2 (frame gối) | 4 | Xe buýt/Truck tại x≈30–32, y≈0.3 | Cùng một xe nhưng STT 2 vẽ dài 7.05 m, cao 2.47 m (STT 1: 12.0 m, 2.98 m), tâm lệch ~2.5 m. Xe buýt lớn: kéo dài khối, kiểm tra uncertain = có | Chưa |
-| P1 | STT 1 → STT 2 (frame gối) | 4 | Car tại x≈32.0, y≈6.3 | STT 2 thiếu khối (STT 1 có, 4.12 × 1.78 m). Kiểm tra lại cả frame 4–9 | Chưa |
-| P1 | STT 2 → STT 1 (frame gối) | 4 | Car tại x≈40.0, y≈6.0 | Cách xe ghi hình ~40.4 m, vượt ngưỡng 40 m của GUIDELINE: không gán | Chưa |
-| P1 | STT 1 → STT 2 (frame gối) | 4–9 | Pedestrian (hầu hết) | Khối STT 2 dài 1.00 × rộng 0.78 m, lệch > 15% so với STT 1 (~0.7 × 0.6) và chuẩn 0.6 × 0.6: thu lại cho ôm sát | Chưa |
-| P1 | STT 1 → STT 2 (frame gối) | 4–9 | Cyclist tại x≈22–25, y≈4.2 | STT 2 vẽ 1.19 × 0.85 × 1.22 m (thiếu dài, thiếu cao; STT 1: 1.98 × 0.68 × 1.72), kích thước không đồng nhất giữa các frame | Chưa |
+| P1 | STT 2 ↔ STT 1 (frame gối) | 4 | Xe tại x≈37.7, y≈3.5 | Khác lớp: STT 1 gán Van (dài 4.76, cao 1.98), STT 2 gán Car (dài 3.54, cao 1.53). Xem lại ảnh camera để chốt một lớp | Đã sửa (chốt Van theo ảnh camera; cập nhật STT 2 khung 4–9 sang Van 4.76×1.94×1.98 m) |
+| P1 | STT 1 → STT 2 (frame gối) | 4 | Xe buýt/Truck tại x≈30–32, y≈0.3 | Cùng một xe nhưng STT 2 vẽ dài 7.05 m, cao 2.47 m (STT 1: 12.0 m, 2.98 m), tâm lệch ~2.5 m. Xe buýt lớn: kéo dài khối, kiểm tra uncertain = có | Đã sửa (cập nhật STT 2 khung 4–9 dài 12.0×2.55×2.98 m, giữ mặt đuôi khớp LiDAR, uncertain = có) |
+| P1 | STT 1 → STT 2 (frame gối) | 4 | Car tại x≈32.0, y≈6.3 | STT 2 thiếu khối (STT 1 có, 4.12 × 1.78 m). Kiểm tra lại cả frame 4–9 | Đã sửa (bổ sung Car 4.12×1.78×1.33 m cho STT 2 ở frame 4–9; đồng thời căn lại Car 15.95 và 23.97) |
+| P1 | STT 2 → STT 1 (frame gối) | 4 | Car tại x≈40.0, y≈6.0 | Cách xe ghi hình ~40.4 m, vượt ngưỡng 40 m của GUIDELINE: không gán | Đã sửa (gỡ khối Car r≈40.44–40.47 m khỏi `nop_bai/p1/1.json` ở frame 1–4) |
+| P1 | STT 1 → STT 2 (frame gối) | 4–9 | Pedestrian (hầu hết) | Khối STT 2 dài 1.00 × rộng 0.78 m, lệch > 15% so với STT 1 (~0.7 × 0.6) và chuẩn 0.6 × 0.6: thu lại cho ôm sát | Đã sửa (thu gọn khối Pedestrian của STT 2 khung 4–9 về ~0.72×0.60 m, khớp STT 1 tại frame 4) |
+| P1 | STT 1 → STT 2 (frame gối) | 4–9 | Cyclist tại x≈22–25, y≈4.2 | STT 2 vẽ 1.19 × 0.85 × 1.22 m (thiếu dài, thiếu cao; STT 1: 1.98 × 0.68 × 1.72), kích thước không đồng nhất giữa các frame | Đã sửa (đồng bộ Cyclist của STT 2 khung 4–9 thành 1.98×0.68×1.72 m) |
 | P1 | STT 3 ↔ STT 4 (đối chiếu camera/PCD) | 15 | Car tại (31.99, 6.76) | Có trong 4.json, thiếu trong bản Long; camera thấy xe sau van bị che một phần, khối Chung có 79 điểm. Long bổ sung đúng vật | Chưa |
 | P1 | STT 3 ↔ STT 4 (đối chiếu camera/PCD) | 15 | Pedestrian tại (23.47, -8.69) của Long | Camera thấy người bị cắt mép phải; khối Long có 163 điểm, Chung thiếu. Long cần Q=false và kiểm truncated=có, occlusion riêng; Chung bổ sung | Chưa |
 | P1 | STT 3 ↔ STT 4 (đối chiếu kỹ thuật) | 15 | Pedestrian tại (31.13, -4.24) của Chung | Ứng viên Long–Chung lệch rộng 19.7%, vượt 15%; tâm cách 0.047 m. Cần soi và thống nhất kích thước | Chưa |
