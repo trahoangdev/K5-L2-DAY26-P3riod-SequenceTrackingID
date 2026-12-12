@@ -1,7 +1,5 @@
 # Báo cáo cá nhân — Đỗ Tuấn Long - 2A202604066
 
-> Bản nháp để Long duyệt, ngày 12/12/2026. Số liệu lấy từ các tệp trong repo; phần tự đánh giá và các điểm cần xác nhận ở cuối chưa được coi là nội dung đã chốt.
-
 ## 1. Thông tin thành viên
 
 - Họ tên: Đỗ Tuấn Long
