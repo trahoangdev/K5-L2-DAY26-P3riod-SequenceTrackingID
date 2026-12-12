@@ -8,3 +8,16 @@
 | P1 | STT 2 → STT 1 (frame gối) | 4 | Car tại x≈40.0, y≈6.0 | Cách xe ghi hình ~40.4 m, vượt ngưỡng 40 m của GUIDELINE: không gán | Chưa |
 | P1 | STT 1 → STT 2 (frame gối) | 4–9 | Pedestrian (hầu hết) | Khối STT 2 dài 1.00 × rộng 0.78 m, lệch > 15% so với STT 1 (~0.7 × 0.6) và chuẩn 0.6 × 0.6: thu lại cho ôm sát | Chưa |
 | P1 | STT 1 → STT 2 (frame gối) | 4–9 | Cyclist tại x≈22–25, y≈4.2 | STT 2 vẽ 1.19 × 0.85 × 1.22 m (thiếu dài, thiếu cao; STT 1: 1.98 × 0.68 × 1.72), kích thước không đồng nhất giữa các frame | Chưa |
+| P1 | STT 3 ↔ STT 4 (đối chiếu camera/PCD) | 15 | Car tại (31.99, 6.76) | Có trong 4.json, thiếu trong bản Long; camera thấy xe sau van bị che một phần, khối Chung có 79 điểm. Long bổ sung đúng vật | Chưa |
+| P1 | STT 3 ↔ STT 4 (đối chiếu camera/PCD) | 15 | Pedestrian tại (23.47, -8.69) của Long | Camera thấy người bị cắt mép phải; khối Long có 163 điểm, Chung thiếu. Long cần Q=false và kiểm truncated=có, occlusion riêng; Chung bổ sung | Chưa |
+| P1 | STT 3 ↔ STT 4 (đối chiếu kỹ thuật) | 15 | Pedestrian tại (31.13, -4.24) của Chung | Ứng viên Long–Chung lệch rộng 19.7%, vượt 15%; tâm cách 0.047 m. Cần soi và thống nhất kích thước | Chưa |
+| P1 | STT 3 ↔ STT 4 (đối chiếu kỹ thuật) | 15 | Pedestrian tại (30.78, -3.47) của Chung | Ứng viên Long–Chung lệch dài 50.1%, vượt 15%; tâm cách 0.222 m. Cần soi và thống nhất kích thước | Chưa |
+| P1 | STT 3 ↔ STT 4 (đối chiếu thuộc tính) | 15 | Truck/xe buýt lớn | Bản Chung uncertain=có, bản Long uncertain=không; kích thước/hướng của hai ứng viên trong ngưỡng. Cần đồng bộ quyết định nhóm | Chưa |
+| P1 | STT 3 → STT 4 (đối chiếu kỹ thuật, chờ chủ khúc sửa) | 21–24 | Truck/xe buýt lớn | Khoảng cách XY tới phần gần nhất của khối lần lượt 41.04/41.51/42.90/43.91 m, vượt 40 m. Kiểm phạm vi gán theo guideline | Chưa |
+| P1 | STT 3 tự rà soát (camera/PCD) | 9–13 | Nhóm ba Pedestrian phía trước bên phải | Camera thấy ba người; cloud frame 9 có ba cụm tại x≈33 m, các vùng kiểm có 54/44/32 điểm. Long mới có Track từ 14; cần gán bổ sung 9–13 | Chưa |
+| P1 | STT 3 tự rà soát (PCD) | 9 | Pedestrian tại (22.055, -9.185) | Khối đang vẽ chỉ chứa 3 điểm; kiểm lại vị trí/kích thước và vật tương ứng trước khi quyết định có gán | Chưa |
+| P1 | STT 3 ↔ STT 4 (đề xuất từ camera, chờ nhóm chốt) | 15 và khúc tiếp theo | Xe xanh tại (27.37, 3.73) | Ảnh thấy van/minibus thân cao, cửa sổ dọc hông; đề xuất Van theo guideline, thay Car ở hai bản. Quốc Anh ghi quyết định nhóm khi chốt | Chưa |
+| P1 | STT 3 → STT 4 (camera) | 20–22 | Xe van màu xanh sát mép trái | Bị cắt mép ảnh nhưng truncated vẫn không; cần chủ khúc cập nhật có ở frame bị cắt | Chưa |
+| P1 | STT 3 → STT 4 (camera) | 16–19 | Sedan đen đỗ trước van | Cần rà truncated: xe bị cắt mép trái ở phần này nhưng bản Chung đang không. Phân biệt với occlusion khi van che xe | Chưa |
+
+Chi tiết nguồn và giới hạn kiểm tra: [Đối chiếu frame 15 và khúc 15–24](docs/DOI_CHIEU_FRAME15.md). Long đã cho phép trợ lý kiểm trực quan camera/point cloud; các dòng ghi rõ phương pháp, mọi vấn đề vẫn ở trạng thái chưa sửa vào nhãn.

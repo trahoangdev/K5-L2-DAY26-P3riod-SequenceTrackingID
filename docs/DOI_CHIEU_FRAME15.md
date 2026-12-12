@@ -1,0 +1,110 @@
+# Đối chiếu kỹ thuật frame 15 và khúc 15–24
+
+Ngày kiểm tra: 12/12/2026. Gồm đối chiếu số học và bước kiểm trực quan camera/point cloud đã được Long cho phép. Các vấn đề ghi nhận chưa được sửa vào nhãn, chưa coi là quyết định đồng thuận của nhóm.
+
+## Nguồn
+
+- Repo đã pull fast-forward đến `afebac1`: bản Chung `nop_bai/p1/4.json` và bản gốc `nop_bai/p1/goc/4.json` có cùng SHA256 khi kiểm tra. Không sửa hai tệp này.
+- Bản Long đã push tại `e1b376b`: `nop_bai/p1/3.json` và `nop_bai/p1/goc/3.json`, giữ nguyên bản xuất CVAT gồm 35 Shape và 12 Track trên toàn chuỗi; công cụ ghép lọc khúc 9–15. Bước kiểm trực quan dùng chính bản đã push này, không sửa bản gốc.
+- Phương pháp: dùng quy tắc ghép gần nhất một-một, tâm XY cách không quá 2 m của `tools/ghep.py`; sai khác kích thước chia cho kích thước nhỏ hơn như công cụ của đề. Cặp gần nhau là ứng viên tương ứng, cần người gán xác nhận danh tính.
+- Các cuboid của Chung có 16 giá trị points; 7 giá trị sau chỉ số 8 đều bằng 0. Phép tính ở đây dùng tâm, yaw và kích thước tại chỉ số 0–8 đúng như công cụ hiện có, không cắt hoặc sửa dữ liệu nguồn.
+
+## Frame 15
+
+| Bản | Car | Pedestrian | Truck | Tổng |
+| --- | ---: | ---: | ---: | ---: |
+| Long trên CVAT | 2 | 4 | 1 | 7 |
+| Chung trong repo | 3 | 3 | 1 | 7 |
+
+Hai bản có cùng tổng số vật nhưng khác thành phần, chưa khớp hoàn toàn.
+
+| Ứng viên cùng vật (tọa độ gần đúng của Chung) | Lệch tâm XY (m) | Lệch dài / rộng / cao | Lệch yaw | Kết quả số học |
+| --- | ---: | --- | ---: | --- |
+| Car (23.44, 6.28) | 0.207 | 1.0% / 0.8% / 4.3% | 0.16° | Trong ngưỡng |
+| Car lớn (27.37, 3.73) | 0.063 | 0.8% / 0.4% / 4.7% | 0.63° | Trong ngưỡng; lớp cần xem ảnh |
+| Truck (39.81, 0.19) | 0.642 | 10.0% / 5.1% / 7.4% | 3.77° | Trong ngưỡng |
+| Pedestrian (31.06, -4.95) | 0.150 | 8.0% / 4.8% / 12.1% | 10.51° | Trong ngưỡng |
+| Pedestrian (31.13, -4.24) | 0.047 | 13.0% / 19.7% / 3.6% | 0.46° | Rộng lệch quá 15% |
+| Pedestrian (30.78, -3.47) | 0.222 | 50.1% / 4.8% / 8.3% | 1.23° | Dài lệch quá 15% |
+
+Các bất đồng cần người gán đối chiếu:
+
+1. Car (31.99, 6.76) của Chung không có ứng viên trong bản Long ở bán kính 2 m. Kích thước 5.29 × 1.76 × 1.87 m, occlusion=1. Camera cho thấy xe đỗ phía sau van bị che một phần; khối Chung chứa 79 điểm. Cần Long gán bổ sung sau khi đối chiếu đúng vật.
+2. Pedestrian (23.47, -8.69) của Long không có ứng viên trong bản Chung. Camera cho thấy người mặc sáng màu bị cắt ở mép phải frame 15; khối Long chứa 163 điểm, không phải bị che hoàn toàn. Cần Chung bổ sung; Long tắt Q và kiểm truncated=có. Không dùng occlusion=1 chỉ để biểu diễn việc bị cắt bởi mép ảnh; nếu không bị vật khác che thì occlusion=0.
+3. Hai Pedestrian lệch kích thước ở bảng trên: soi ba hình chiếu, thống nhất khối ôm sát; không tự lấy trung bình hai bản.
+4. Truck của Chung có uncertain=có, còn Truck của Long đang uncertain=không theo giá trị trong nguồn. Cần đồng bộ quyết định đã chốt của nhóm cho xe buýt lớn; không suy ra lớp từ kích thước đơn thuần.
+5. Xe lớn (27.37, 3.73): Chung gán Car, 4.99 × 2.20 × 2.10 m; Long cũng gán Car, khoảng 5.03 × 2.21 × 2.20 m. Camera frame 15 và các frame 16–21 cho thấy xe van/minibus màu xanh, thân cao và cửa sổ dọc hông. Theo guideline minibus nhỏ thuộc Van: đề xuất đổi thành Van nhất quán hai khúc; Quốc Anh cần ghi quyết định nhóm trước khi chốt. Đây là kết luận đề xuất từ quan sát, không suy từ kích thước đơn thuần.
+
+Sau khi bổ sung hai vật bị bỏ sót khác nhau, danh sách ứng viên ở frame 15 là 8 vật: 3 xe nhỏ (trong đó xe xanh đề xuất Van), 4 Pedestrian và 1 Truck. Việc hai bản đều có tổng 7 trước đó không có nghĩa là đã đủ vật.
+
+## Khúc Chung 15–24
+
+- 63 cuboid Shape: 23 Car, 30 Pedestrian, 10 Truck. Đủ cả 10 frame có dữ liệu; không thấy tọa độ NaN/vô hạn, kích thước không dương, tên lớp ngoài guideline hoặc occlusion ngoài 0/1/2.
+- gid đều trống: phù hợp dữ liệu Phase 1, chưa đánh giá tracking.
+- Car ở (31.99, 6.76), frame 15, có occlusion=1 đúng như lời bàn giao.
+- Truck có uncertain=có ở cả 15–24 đúng như lời bàn giao.
+
+| Frame | Car | Pedestrian | Truck | Tổng |
+| --- | ---: | ---: | ---: | ---: |
+| 15 | 3 | 3 | 1 | 7 |
+| 16 | 2 | 3 | 1 | 6 |
+| 17 | 2 | 3 | 1 | 6 |
+| 18 | 2 | 3 | 1 | 6 |
+| 19 | 3 | 3 | 1 | 7 |
+| 20 | 2 | 3 | 1 | 6 |
+| 21 | 2 | 3 | 1 | 6 |
+| 22 | 3 | 3 | 1 | 7 |
+| 23 | 2 | 3 | 1 | 6 |
+| 24 | 2 | 3 | 1 | 6 |
+
+### Phạm vi 40 m cần xử lý
+
+Tâm XY Truck vượt 40 m từ frame 16 (40.32 m) đến 24 (48.34 m). Tâm vượt ngưỡng chưa đủ kết luận toàn vật đã ra ngoài, vì xe dài.
+
+Ước lượng khoảng cách XY nhỏ nhất từ gốc LiDAR đến hình chữ nhật khối theo yaw. Truck ở 16–24 có roll/pitch nhỏ; sai số hình học do bỏ qua chúng được chặn dưới 0.08 m, nên các số sau là xấp xỉ:
+
+| Frame | Khoảng cách gần nhất (m) |
+| --- | ---: |
+| 20 | 39.74 |
+| 21 | 41.04 |
+| 22 | 41.51 |
+| 23 | 42.90 |
+| 24 | 43.91 |
+
+Từ frame 21–24, ngay cả phần gần nhất của khối đang vẽ cũng vượt 40 m trong mặt phẳng XY, kể cả khi trừ biên sai số 0.08 m. Cần Chung đối chiếu dữ liệu và sửa phạm vi gán theo guideline; chưa tự xóa khối hoặc chọn mốc Outside thay chủ khúc.
+
+## Trạng thái
+
+Chưa sửa annotation của Long/Chung, chưa sửa bản goc/, chưa tự chốt đồng thuận Car/Van, chưa đánh dấu các vấn đề là đã sửa. Quốc Anh ghi quyết định lớp vào QUYET_DINH.md khi nhóm đã chốt.
+
+## Kiểm trực quan bổ sung khúc 9–15 và 15–24
+
+Đã xem camera của tất cả frame 9–24 trong backup gốc. Đã vẽ hình chiếu từ point cloud gốc để đối chiếu các vùng nghi vấn; đây chỉ là hình kiểm tra với khối hiện có, không tạo nhãn bằng mô hình hoặc nhãn từ nguồn ngoài.
+
+### Long: nhóm ba người đi bộ bị bỏ sót ở 9–13
+
+Ba người đi bộ phía trước trên vỉa hè bên phải nhìn thấy rõ từ frame 9 đến 13, nhưng trong bản Long các Track tương ứng chỉ có từ frame 14. Ở frame 9, vùng point cloud quanh x=32.5–34 m có ba cụm tách biệt theo y, nằm trong phạm vi 40 m:
+
+| Vùng chẩn đoán ở frame 9 | Số điểm trong vùng |
+| --- | ---: |
+| y=-4.1 đến -3.4 m | 54 |
+| y=-4.9 đến -4.3 m | 44 |
+| y=-5.8 đến -5.1 m | 32 |
+
+Các số này đếm trong vùng kiểm tra (x=32.5–34, z=-1.5–1.5 m), không phải khối gán mới và không thay thế việc kiểm điểm thuộc từng vật. Camera và ba hình chiếu cùng cho thấy cần Long bổ sung ba người ở 9–13 và nối đúng với các Track từ frame 14.
+
+### Long: khối Pedestrian chỉ bắt được 3 điểm ở frame 9
+
+Khối tại (22.055, -9.185), đang occlusion=1, chứa 3 điểm trong cuboid. Cần kiểm vị trí/kích thước và vật tương ứng; không đủ bằng chứng để tự xóa vật vì khối đặt lệch cũng có thể làm số điểm thấp.
+
+### Cắt mép ảnh khác với che khuất
+
+- Pedestrian ở mép phải frame 15 vẫn thấy một phần trong ảnh: cần truncated=có, Q=false; occlusion đánh giá riêng việc bị vật khác che.
+- Van màu xanh ở frame 20–22 bị cắt mép trái camera; bản Chung vẫn truncated=không. Cần chủ khúc cập nhật thuộc tính này, đồng thời thống nhất lớp Van.
+- Xe sedan đen đỗ phía trước van bắt đầu bị cắt mép trái trong phần 16–19; bản Chung vẫn truncated=không. Cần rà từng frame, không dùng occlusion thay cho truncated.
+
+### Giới hạn của số điểm trong khối
+
+Đã kiểm 111 cuboid-frame thuộc Long 9–15 và Chung 15–24. 102 khối không có roll/pitch được đếm theo khối quay yaw; 9 khối Truck của Chung ở 16–24 có roll/pitch nhỏ được kiểm bằng vùng yaw thu vào 0.1 m mỗi mặt, lớn hơn biên dịch chuyển do roll/pitch (<0.08 m), để lấy cận dưới bảo thủ. Cả 9 cận dưới đều lớn hơn 10 điểm. Chỉ khối Pedestrian nêu trên có dưới 10 điểm trong khối đã vẽ. Điểm nằm trong cuboid có thể lẫn mặt đường hoặc nền, nên con số lớn không tự chứng minh nhãn đúng hoặc mọi điểm đều thuộc vật.
+
+Hình chẩn đoán và CSV số điểm chỉ giữ local ngoài repo trong `Day26_Long_local_backups/qc_media/`; không đưa ảnh camera hoặc point cloud đã tách lên Git. Bản gốc trong goc/ được giữ nguyên để chấm phần gán độc lập.
