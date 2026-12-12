@@ -28,9 +28,11 @@ Số dòng trong `khac_biet_p1.csv` và `khac_biet_p2.csv` ở lần ghép đầ
 | Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
 |---|---:|---:|---|
 | Phase 1 (`khac_biet_p1.csv`) | 33 | 0 | Kích thước lệch quá 15% (20/33 dòng), chỉ một bên gán (12/33), khác lớp (1/33); 0 lỗi lệch hướng > 15° |
-| Phase 2 (`khac_biet_p2.csv`) | Đang cập nhật sau khi đủ 4 tệp P2 | Đang cập nhật sau ghép `--track` | Sẽ chốt từ `khac_biet_p2.csv` sau khi STT 1 nộp `p2/1.json` và chạy ghép toàn chuỗi |
+| Phase 2 (`khac_biet_p2.csv`) | 5 *(ghép 4 bản gốc `p2/goc/1..4.json`)* | 0 | Kích thước lệch quá 15% (4/5 dòng: `gid 15, 16, 17` ở frame 9 và `gid 3` ở frame 15) và `chỉ người 3 gán` (1/5 dòng: `gid 12` ở frame 9 do cờ `Q9`); **0 lỗi** thiếu/khác/trùng `gid` hay đổi lớp |
 
 *Chi tiết tiến trình giảm bất đồng Phase 1:* Lần ghép đầu (33 dòng: 19 ở frame 4, 10 ở frame 9, 4 ở frame 15) → sau đồng bộ frame 4 còn 16 dòng → sau cập nhật STT 3 và STT 4 còn 5 dòng → còn 2 dòng → chốt về **0 dòng** với **280 khối** trên 25 frame tại commit `a401298 Phase 1`.
+
+*Chi tiết Phase 2:* Ghép 4 bản gốc `nop_bai/p2/goc/1..4.json` phát sinh **5 dòng bất đồng ban đầu** (4 dòng tại frame 9, 1 dòng tại frame 15; sau khi STT 3 đồng bộ kích thước theo STT 2 phát sinh thêm 4 dòng lệch kích thước tạm thời tại frame 15 cho `gid 12, 15, 16, 17`). Sau khi STT 3 bỏ `Q9` cho `gid 12` và STT 4 đồng bộ 5 kích thước tại frame 15 trên `p2/4.json` (giữ nguyên toàn bộ `p2/goc/`), lần ghép cuối `ef8b388` đạt **0 dòng bất đồng**, đủ **18 Track**, **280 khối** trên 25 frame và khớp **18/18 dòng** trong [SO_ID.csv](../../SO_ID.csv).
 
 ## 4. Ba ca khó nhất
 

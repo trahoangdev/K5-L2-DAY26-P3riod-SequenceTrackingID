@@ -53,6 +53,7 @@ Bản gốc cá nhân [goc/4.json](../../nop_bai/p1/goc/4.json) (SHA-256 `af4e87
 - Nhận bàn giao và khớp **10/10 `gid`** tại frame gối 15 với bản `nop_bai/p2/3.json` của STT 3 và [SO_ID.csv](../../SO_ID.csv); sử dụng **`gid 18`** cho xe `Car` mới xuất hiện ở frame `19–24`.
 - Nối `Car` đen **`gid 3`** (hiện ở frame 15 tại `(32.0, 6.8)`, bị xe van che ở frame `16–21`, hiện lại ở frame `22–24` tại `(31.0, 7.1)`) thành 1 Track duy nhất; đặt `Outside` sạch cho các Track rời vùng trước frame 24 (`gid 2` ở F20, `gid 5` ở F21, `gid 4` ở F23).
 - Tự kiểm trên CVAT bằng **Color by → Instance** và bằng script: đủ 62 khối trong khúc `15–24`, **0 thiếu `gid`**, **0 trùng `gid`**, **0 khối ma kéo dài**. Sau khi đối chiếu frame gối 15 với `nop_bai/p2/3.json`, đã đồng bộ lại kích thước 5 vật (`gid` 3, 12, 15, 16, 17) tại frame 15 trên `nop_bai/p2/4.json` (SHA-256 `397055da5006`) đưa bất đồng frame 15 về **0 lỗi**, đồng thời giữ nguyên bản gốc [goc/4.json](../../nop_bai/p2/goc/4.json) (SHA-256 `0b5d73ba840e`).
+- **Kiểm chéo Phase 2 (`STT 4 → STT 1`) & tổng hợp báo cáo nhóm:** Kiểm tra khúc `0–4` của `nop_bai/p2/1.json` (đủ 17 Track `gid 1–17`, 83 khối, 0 thiếu/trùng `gid`, `Outside` chuẩn tại frame 4 cho `gid 12`) và đối chiếu bản ghép `nop_bai/p2/nhom.json` (18 Track, 280 khối, 0 bất đồng trong `khac_biet_p2.csv`, khớp 18/18 dòng `SO_ID.csv`), sau đó hoàn thiện [KIEM_CHEO.md](../../KIEM_CHEO.md) và [report/team/group_report.md](group_report.md).
 
 ## 4. Bằng chứng
 
