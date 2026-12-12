@@ -32,7 +32,8 @@ report/team/2A202604039_HoangQuocChung.md
 
 - **STT & khúc phụ trách:** STT 1 — Frame `0–4` (gối frame `4` với STT 2).
 - **Vai trò & phần việc cụ thể:** Trưởng nhóm — quản lý repo, `TEAM.md`, ghép tệp Phase 1 & Phase 2, chạy `tools/kiem_tra.py`, nộp Form Phase 1, cấp `gid` khởi đầu, kiểm chéo khúc STT 2.
-- **Bằng chứng:** `nop_bai/p1/goc/1.json`, `nop_bai/p2/goc/1.json`, `nop_bai/p1/1.json`, `nop_bai/p2/1.json`, `report/team/2A202603342_HoangTrongTra.md`.
+- **Phần đã thực hiện ở Phase 1** gồm thiết lập repo và phân công, xác nhận quy ước xe buýt lớn, chuẩn bị 87 cuboid ở frame 0–4 cùng 15 cuboid hiệu chỉnh ở frame 12. Codex hỗ trợ thao tác Shape trên CVAT và kiểm tra dữ liệu xuất.
+- **Bằng chứng Phase 1** gồm [bản gốc](nop_bai/p1/goc/1.json), [bản làm việc](nop_bai/p1/1.json) và [báo cáo cá nhân](report/team/2A202603342_HoangTrongTra.md).
 
 ### Dương Quốc Anh - 2A202603286
 
