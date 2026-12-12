@@ -152,3 +152,21 @@ Các tọa độ trong bảng lấy từ bản Anh. Cần hai chủ khúc so ba 
 3. Đồng bộ thuộc tính xe buýt lớn theo quyết định nhóm hiện có: Truck, uncertain=có. Đề xuất lớp Van cho xe xanh để Quốc Anh chốt.
 4. So kích thước ở hai frame gối; sửa trên CVAT, lưu và xuất lại bản làm việc `nop_bai/p1/3.json`. Giữ nguyên `nop_bai/p1/goc/3.json`.
 5. Trưởng nhóm ghép lại, kiểm cả CSV và camera/PCD; chỉ chốt Phase 1 khi các vấn đề đã được xử lý. Gid tiếp tục để trống trong Phase 1; chưa tự cấp số thay thứ tự bàn giao của nhóm.
+
+
+## Tiến độ sau khi đồng bộ repo và xuất lại bản Long
+
+- Repo nhóm đã cập nhật đến `dac12eb`: Trà/Quốc Anh đã xử lý frame gối 4; Chung đã đổi xe xanh sang Van, thêm người sát mép phải frame 15, sửa truncated và bỏ Truck ở 21–24.
+- Long đã sửa trực tiếp task 14 theo yêu cầu: bổ sung ba người frame 9–13, giữ hai người bên trái đã gán, thêm Car frame 9–15; đổi xe xanh thành Van; kéo Truck dài 12 m, uncertain=có; thu gọn Pedestrian và Cyclist.
+- Đã xuất lại bản native CVAT vào `nop_bai/p1/3.json`, gồm 35 Shape và 15 Track trên toàn task; công cụ ghép lọc đúng khúc 9–15. Không thay bản gốc `goc/3.json` (SHA256 vẫn `4395089b0672e5c0b38fdb1efa29b5c2dd6066f4ce5fbe6abf92366f993f57c1`).
+- Ghép thử bản hiện tại cho 280 Shape, 6 dòng bất đồng: frame 4 không còn dòng nào, frame 9 còn 2, frame 15 còn 4. So với lần kiểm trước 253 Shape/33 dòng, thay đổi này là kết quả cập nhật của cả nhóm, không chỉ riêng Long.
+
+| Frame | Bất đồng còn lại | Hướng xử lý |
+| --- | --- | --- |
+| 9 | Pedestrian (22.1, -9.2) chỉ Long có | Kiểm lại vị trí và điều kiện số điểm; khối trước sửa chỉ bắt 3 điểm |
+| 9 | Car (32.0, 6.3) khác kích thước | Long đang dùng kích thước tham chiếu Chung 5.29×1.76×1.87 m, Anh dùng 4.12×1.78×1.33 m; cần soi lại và chốt chung |
+| 15 | Hai Pedestrian bên trái chỉ Long có | Chung cần bổ sung hai vật quanh (24.5, 8.8) và (24.5, 8.3) |
+| 15 | Pedestrian (23.5, -8.7) lệch kích thước | Long rà lại khối, Q/truncated và đối chiếu bản Chung đã bổ sung |
+| 15 | Truck khác kích thước | Long đã dài 12 m theo chốt nhóm; Chung hiện dài 8.82 m |
+
+Tổng 6 dòng tính cả hai Pedestrian bên trái thành hai dòng riêng. Bản ghép mới vẫn là nháp, chưa chốt `nop_bai/p1/nhom.json`. Phase 2 chưa có tệp nộp, SO_ID.csv mới có tiêu đề và báo cáo nhóm/cá nhân còn phần cần thành viên hoàn thiện.
