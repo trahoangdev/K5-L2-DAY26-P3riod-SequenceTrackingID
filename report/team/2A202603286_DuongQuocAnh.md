@@ -15,10 +15,41 @@ Giữ và cập nhật `QUYET_DINH.md` từ buổi hiệu chỉnh frame `0` & `1
 
 ## 3. Đóng góp cụ thể
 
-- **Hiệu chỉnh (frame 0 và 12):** ...
-- **Phase 1 (cuboid):** ...
-- **Kiểm chéo & sửa lỗi:** ...
-- **Phase 2 (tracking & `gid`):** ...
+### Hiệu chỉnh (frame 0 và 12) và giữ guideline
+
+Quốc Anh gán độc lập frame 0 (16 vật) và frame 12 (12 vật) rồi so với cả nhóm. Từ buổi hiệu chỉnh và các ca khó trong lúc kiểm chéo, Quốc Anh ghi 9 quyết định vào [QUYET_DINH.md](../../QUYET_DINH.md). Các quyết định gồm người bị che gần hết vẫn gán với `occlusion = 2`, xe buýt lớn gán `Truck` dài 12 m với `uncertain = có`, xe xanh thân cao gán `Van`, cách phân biệt `truncated` với `occlusion` và cách xử lý vật ở rìa 40 m.
+
+### Phase 1 (cuboid)
+
+Bản gốc [goc/2.json](../../nop_bai/p1/goc/2.json) có 85 khối trong khúc 4–9, từ 12 đến 15 vật mỗi frame. Sau kiểm chéo, bản làm việc [2.json](../../nop_bai/p1/2.json) có 91 khối, từ 13 đến 16 vật mỗi frame.
+
+| Frame | Car | Van | Truck | Cyclist | Pedestrian | Tổng |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 | 3 | 1 | 1 | 1 | 10 | 16 |
+| 5 | 3 | 1 | 1 | 1 | 10 | 16 |
+| 6 | 3 | 1 | 1 | 1 | 10 | 16 |
+| 7 | 3 | 1 | 1 | 1 | 9 | 15 |
+| 8 | 3 | 1 | 1 | 1 | 9 | 15 |
+| 9 | 3 | 1 | 1 | 1 | 7 | 13 |
+| **Khúc 4–9** | **18** | **6** | **6** | **6** | **55** | **91** |
+
+### Kiểm chéo và sửa lỗi
+
+Tại frame gối 4, STT 1 và STT 2 ghi 6 điểm lệch vào [KIEM_CHEO.md](../../KIEM_CHEO.md). Quốc Anh đã sửa hết trong khúc 4–9:
+
+- đổi xe xanh từ `Car` sang `Van` (4.76 × 1.94 × 1.98 m);
+- kéo xe buýt lên dài 12.0 m, đặt `uncertain = có`;
+- bổ sung xe đen bị che ở (32.0, 6.3);
+- thu khối người đi bộ từ 1.00 × 0.78 m về khoảng 0.72 × 0.60 m;
+- đồng bộ khối Cyclist về 1.98 × 0.68 × 1.72 m.
+
+Quốc Anh cũng đề nghị STT 1 gỡ xe cách 40.4 m. Tại frame gối 9, khối của Quốc Anh được dùng làm mốc để STT 3 bổ sung 5 người đi bộ và thống nhất kích thước xe đen. Bản ghép Phase 1 (`a401298`) có 280 khối và 0 dòng bất đồng.
+
+### Phase 2 (tracking và `gid`)
+
+Đã chuẩn bị [docs/BAN_GIAO_QUOCANH.md](../../docs/BAN_GIAO_QUOCANH.md). Khúc 4–9 có 17 vật, cả 17 đều đã xuất hiện trong khúc 0–4, nên STT 2 nhận lại `gid` của STT 1 và không phải cấp số mới. Có 13 vật còn ở frame 9, khớp với danh sách nhận của STT 3. Người đi bộ ở (21.0, -9.0) mất ở frame 4 và hiện lại từ frame 5: giữ chung `gid` với STT 1.
+
+_Chưa thực hiện: gộp Track, điền `gid` trên CVAT và xuất `nop_bai/p2/2.json`. Cập nhật số liệu sau khi xong._
 
 ## 4. Bằng chứng
 
@@ -28,4 +59,12 @@ Giữ và cập nhật `QUYET_DINH.md` từ buổi hiệu chỉnh frame `0` & `1
 
 ## 5. Tự đánh giá và bài học rút ra
 
-...
+Khi đếm lại điểm LiDAR trong khúc 4–9 sau mốc Phase 1, có ba điểm cần rút kinh nghiệm:
+
+- 14 khối người đi bộ bị bật nhầm Occluded (`Q`) dù `occlusion = 0`. Phase 1 chỉ vẽ Shape, không nên dùng `Q`.
+- Hai khối ở frame 7, gồm người ở (21.3, -9.0) và xe đen, chỉ chứa 8 điểm, dưới ngưỡng 10 điểm.
+- Bảy người ở frame 9 bị đặt chung chiều cao 1.71 m sau khi đồng bộ kích thước hàng loạt, trong khi ở frame 4 họ cao 1.68–1.86 m.
+
+Phase 1 đã khóa nên các lỗi này chỉ được ghi nhận. Riêng cờ `Q` sẽ được tắt khi tạo Track ở Phase 2.
+
+Bài học: khi sửa kích thước theo kiểm chéo, chỉ sửa chiều bị lệch, giữ chiều cao riêng của từng người, và đếm lại số điểm ở mọi frame chứ không chỉ ở frame gối.
