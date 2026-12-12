@@ -26,3 +26,12 @@
 | P1 | STT 2 ↔ STT 3 (kích thước xe mới bổ sung) | 9 | Car đen gần (32.0, 6.3) | Anh đang 4.12×1.78×1.33 m; Long theo tham chiếu Chung 5.29×1.76×1.87 m và uncertain=có. Cần xem ba hình chiếu để chốt một kích thước chung, không sửa chỉ để giảm CSV | Đã chốt và sửa (Long theo Anh tại frame 9: 4.12×1.78×1.33 m, cùng tâm/đáy; occlusion=1, uncertain=có) |
 
 Chi tiết nguồn và giới hạn kiểm tra: [Đối chiếu frame 15 và khúc 15–24](docs/DOI_CHIEU_FRAME15.md). Trạng thái được cập nhật theo bản làm việc sau kiểm chéo; các tệp goc/ được giữ nguyên.
+
+## Phase 2 — Long nhận bàn giao từ Quốc Anh
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| P2 | STT 2 ↔ STT 3 | 9 | 13 vật gid 1/2/3/4/5/6/8/11/13/14/15/16/17 | Đã kiểm trực tiếp với bản Anh `b86cf35`: không đổi gid hoặc lớp, tâm XY lệch dưới 0.25 m | Đã kiểm: sau sửa 0 dòng bất đồng |
+| P2 | STT 2 → STT 3 | 9–15 | Các Track, nổi bật gid 15/16/17 | Bản độc lập Long có kích thước khác, ba người vượt 15% tại frame 9. Bản làm việc đã lấy kích thước bàn giao của Anh cho cùng gid và giữ ổn định trong khúc | Đã sửa trên P2 task16 và p2/3.json; không thay goc/3.json |
+| P2 | STT 2 ↔ STT 3 | 9–10 | gid 12 | Bản độc lập Long tự thêm Q9; bàn giao xác nhận vật vắng ở 9, hiện lại từ 10. Bản làm việc đã bỏ Q9, bắt đầu từ 10, vẫn giữ gid12 | Đã sửa, không cấp gid mới |
+| P2 | STT 3 → STT 4 | 15 | 10 gid 2/3/4/5/12/13/14/15/16/17 | Đã chuẩn bị mã, vị trí và kích thước trong docs/BAN_GIAO_LONG.md; còn chờ bản P2 của Chung để so ghép | Chờ kiểm chéo STT 4 |
