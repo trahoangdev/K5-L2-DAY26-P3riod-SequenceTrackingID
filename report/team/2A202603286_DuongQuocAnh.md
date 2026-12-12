@@ -49,11 +49,18 @@ Quốc Anh cũng đề nghị STT 1 gỡ xe cách 40.4 m. Tại frame gối 9, k
 
 Đã chuẩn bị [docs/BAN_GIAO_QUOCANH.md](../../docs/BAN_GIAO_QUOCANH.md). Khúc 4–9 có 17 vật, cả 17 đều đã xuất hiện trong khúc 0–4, nên STT 2 nhận lại `gid` của STT 1 và không phải cấp số mới. Có 13 vật còn ở frame 9, khớp với danh sách nhận của STT 3. Người đi bộ ở (21.0, -9.0) mất ở frame 4 và hiện lại từ frame 5: giữ chung `gid` với STT 1.
 
-_Chưa thực hiện: gộp Track, điền `gid` trên CVAT và xuất `nop_bai/p2/2.json`. Cập nhật số liệu sau khi xong._
+Task `P2` được tạo từ bản ghép Phase 1 (280 khối). Trong khúc 4–9, 91 khối được gộp thành 17 Track với `gid` 1–17 theo [SO_ID.csv](../../SO_ID.csv) do STT 1 cấp. Khúc này không cấp `gid` mới.
+
+- 13 Track đi liền từ frame 4 đến 9 và được giao cho STT 3 ở frame 9.
+- Bốn người rời vùng được đặt Outside: `gid` 7 ở frame 5, `gid` 10 ở frame 7, `gid` 9 và 12 ở frame 9.
+- Người `gid` 12 vắng ở frame 4 và 9 (dưới 10 điểm) vẫn giữ cùng `gid` theo [QUYET_DINH.md](../../QUYET_DINH.md) dòng 9.
+- Đã tắt Occluded (`Q`) ở 14 khối bị bật nhầm từ Phase 1.
+
+Tự kiểm bản [2.json](../../nop_bai/p2/2.json): mỗi frame 4–9 có đủ vật (16/16/16/15/15/13), không thiếu `gid`, không trùng `gid` trong một frame, lớp khớp với sổ ID. Bản [goc/2.json](../../nop_bai/p2/goc/2.json) giống hệt bản xuất từ CVAT (SHA-256 `3a8acedf…a5ef5e`).
 
 ## 4. Bằng chứng
 
-- Bản gốc cá nhân: `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json`
+- Bản gốc cá nhân: `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json` (xuất từ task CVAT `P2`)
 - Bản sau sửa: `nop_bai/p1/2.json`, `nop_bai/p2/2.json`
 - Ghi nhận khác (nếu có): `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md`
 
